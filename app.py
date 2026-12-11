@@ -210,6 +210,15 @@ for nombre_metro in metro_nombres:
 claves_metro_unicas = {
     clave: nombres[0] for clave, nombres in claves_metro.items() if len(nombres) == 1
 }
+
+# Corrección puntual: CRM registra "NAHUEL ILLOBRE" y DATA METRO
+# tiene el apellido escrito como "ILLORBE". Se conserva el nombre original
+# de DATA METRO para que los casos CRM se atribuyan al mismo asistente.
+clave_illorbe_metro = "ILLORBE|NAHUEL"
+nombres_illorbe_metro = claves_metro.get(clave_illorbe_metro, [])
+if len(nombres_illorbe_metro) == 1:
+    claves_metro_unicas["ILLOBRE|NAHUEL"] = nombres_illorbe_metro[0]
+
 crm["Nombre de Usuario"] = crm["clave_agente"].map(claves_metro_unicas)
 crm = crm[
     crm["Nombre de Usuario"].notna()
