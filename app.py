@@ -219,6 +219,17 @@ nombres_illorbe_metro = claves_metro.get(clave_illorbe_metro, [])
 if len(nombres_illorbe_metro) == 1:
     claves_metro_unicas["ILLOBRE|NAHUEL"] = nombres_illorbe_metro[0]
 
+# Correcciones puntuales adicionales de nombres entre CRM y DATA METRO.
+# Se asignan únicamente si el nombre de destino existe de forma única en DATA METRO.
+ALIAS_CRM_A_METRO = {
+    "EDUARDO|LEO": "DI|LEO",          # EDUARDO ALBERTO DI LEO -> Di Leo Eduardo
+    "IGNACIO|WERNER": "ALIENDRO|PERLA", # IGNACIO EZEQUIEL ALIENDRO WERNER -> Aliendro Perla
+}
+for clave_crm, clave_metro in ALIAS_CRM_A_METRO.items():
+    nombre_destino = claves_metro_unicas.get(clave_metro)
+    if nombre_destino:
+        claves_metro_unicas[clave_crm] = nombre_destino
+
 crm["Nombre de Usuario"] = crm["clave_agente"].map(claves_metro_unicas)
 crm = crm[
     crm["Nombre de Usuario"].notna()
