@@ -224,6 +224,7 @@ if len(nombres_illorbe_metro) == 1:
 ALIAS_CRM_A_METRO = {
     "EDUARDO|LEO": "DI|LEO",          # EDUARDO ALBERTO DI LEO -> Di Leo Eduardo
     "IGNACIO|WERNER": "ALIENDRO|PERLA", # IGNACIO EZEQUIEL ALIENDRO WERNER -> Aliendro Perla
+    "MIRANDA|NILDA": "MIRANDA|YAQUELIN", # NILDA JACQUELINE MIRANDA -> Miranda Yaquelin
 }
 for clave_crm, clave_metro in ALIAS_CRM_A_METRO.items():
     nombre_destino = claves_metro_unicas.get(clave_metro)
